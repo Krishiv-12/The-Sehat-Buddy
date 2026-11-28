@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, MapPin } from 'lucide-react';
+import { Menu, X, ChevronDown, MapPin, User, LogOut } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 
 import { Container } from '../common/Container';
 import { Logo } from './Logo';
@@ -14,14 +15,16 @@ const navigationItems = [
   { label: 'Lab Tests', href: '/lab-tests' },
   { label: 'Surgeries', href: '/surgeries' },
   { label: 'Health Content', href: '/health-content' },
-  { label: 'Care Services', href: '/services', hasDropdown: true },
+  { label: 'Care Services', href: '/care-services' },
 ];
 
 export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileLocationOpen, setIsMobileLocationOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const location = useLocation();
+  const { user, isAuthenticated, logout } = useAuth();
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
@@ -126,31 +129,85 @@ export const Navbar = () => {
           <div className="hidden shrink-0 items-center gap-2.5 xl:flex xl:gap-3">
             <LocationSelector />
 
-            <button
-              type="button"
-              className="
-                whitespace-nowrap
-                rounded-[8px]
-                bg-[#398f8b]
-                px-4
-                py-[10px]
-                text-[13px]
-                font-semibold
-                text-white
-                shadow-sm
-                transition-colors
-                duration-200
-                hover:bg-[#307c79]
-                active:bg-[#2a706d]
-                focus-visible:outline
-                focus-visible:outline-2
-                focus-visible:outline-offset-2
-                focus-visible:outline-[#398f8b]
-                xl:px-[18px]
-              "
-            >
-              Login / Sign Up
-            </button>
+            {isAuthenticated ? (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
+                  className="flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-[13px] font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#398f8b]"
+                >
+                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#398f8b] text-white">
+                    <User className="h-3.5 w-3.5" />
+                  </div>
+                  <span className="hidden xl:block">{user?.name?.split(' ')[0] || 'Profile'}</span>
+                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                </button>
+                
+                {isProfileMenuOpen && (
+                  <div className="absolute right-0 mt-2 w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+                    <Link
+                      to="/profile"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      onClick={() => setIsProfileMenuOpen(false)}
+                    >
+                      My Profile
+                    </Link>
+                    <Link
+                      to="/my-requests"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      onClick={() => setIsProfileMenuOpen(false)}
+                    >
+                      My Requests
+                    </Link>
+                    {user?.role === 'SUPER_ADMIN' && (
+                      <Link
+                        to="/admin"
+                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 font-semibold text-[#398f8b]"
+                        onClick={() => setIsProfileMenuOpen(false)}
+                      >
+                        Admin Dashboard
+                      </Link>
+                    )}
+                    <button
+                      onClick={() => {
+                        logout();
+                        setIsProfileMenuOpen(false);
+                      }}
+                      className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-red-600 hover:bg-gray-100"
+                    >
+                      <LogOut className="h-4 w-4" />
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                to="/login"
+                className="
+                  whitespace-nowrap
+                  rounded-[8px]
+                  bg-[#398f8b]
+                  px-4
+                  py-[10px]
+                  text-[13px]
+                  font-semibold
+                  text-white
+                  shadow-sm
+                  transition-colors
+                  duration-200
+                  hover:bg-[#307c79]
+                  active:bg-[#2a706d]
+                  focus-visible:outline
+                  focus-visible:outline-2
+                  focus-visible:outline-offset-2
+                  focus-visible:outline-[#398f8b]
+                  xl:px-[18px]
+                "
+              >
+                Login / Sign Up
+              </Link>
+            )}
           </div>
 
           {/* Mobile Button */}
@@ -250,27 +307,70 @@ export const Navbar = () => {
               )}
             </div>
 
-            {/* Mobile Login */}
-            <button
-              type="button"
-              className="
-                mb-2
-                mt-1
-                w-full
-                rounded-[8px]
-                bg-[#398f8b]
-                px-5
-                py-[12px]
-                text-[13px]
-                font-semibold
-                text-white
-                transition-colors
-                hover:bg-[#307c79]
-                active:bg-[#2a706d]
-              "
-            >
-              Login / Sign Up
-            </button>
+            {isAuthenticated ? (
+              <div className="mb-2 mt-1 w-full space-y-1">
+                <div className="px-5 py-3 text-[14px] font-semibold text-slate-800 border-b border-slate-100">
+                  Hi, {user?.name || 'User'}
+                </div>
+                <Link
+                  to="/profile"
+                  onClick={closeMobileMenu}
+                  className="block w-full px-5 py-3 text-left text-[14px] font-medium text-slate-600 active:bg-slate-50"
+                >
+                  My Profile
+                </Link>
+                <Link
+                  to="/my-requests"
+                  onClick={closeMobileMenu}
+                  className="block w-full px-5 py-3 text-left text-[14px] font-medium text-slate-600 active:bg-slate-50"
+                >
+                  My Requests
+                </Link>
+                {user?.role === 'SUPER_ADMIN' && (
+                  <Link
+                    to="/admin"
+                    onClick={closeMobileMenu}
+                    className="block w-full px-5 py-3 text-left text-[14px] font-semibold text-[#398f8b] active:bg-slate-50"
+                  >
+                    Admin Dashboard
+                  </Link>
+                )}
+                <button
+                  onClick={() => {
+                    logout();
+                    closeMobileMenu();
+                  }}
+                  className="flex w-full items-center gap-2 px-5 py-3 text-left text-[14px] font-medium text-red-600 active:bg-slate-50"
+                >
+                  <LogOut className="h-4 w-4" />
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <Link
+                to="/login"
+                onClick={closeMobileMenu}
+                className="
+                  mb-2
+                  mt-1
+                  block
+                  w-full
+                  text-center
+                  rounded-[8px]
+                  bg-[#398f8b]
+                  px-5
+                  py-[12px]
+                  text-[13px]
+                  font-semibold
+                  text-white
+                  transition-colors
+                  hover:bg-[#307c79]
+                  active:bg-[#2a706d]
+                "
+              >
+                Login / Sign Up
+              </Link>
+            )}
           </nav>
         </Container>
       </div>

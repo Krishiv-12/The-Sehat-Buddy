@@ -35,8 +35,8 @@ npm run build
 ## Environment Setup
 Create a `.env` file based on `.env.example`:
 ```env
-VITE_API_BASE_URL=
-VITE_APP_NAME=
+VITE_API_BASE_URL=http://localhost:8000/api/v1
+VITE_APP_NAME="The Sehat Buddy"
 ```
 
 ## Architecture
@@ -47,4 +47,4 @@ The project follows a feature-oriented architecture:
 * `src/pages/` - Route-level page components.
 
 ## Current Project Status
-The frontend UI is implemented with static mock data. It is ready for API integration.
+The frontend UI is fully implemented and integrated with the backend APIs. It supports secure authentication, a complex booking modal flow, user dashboard history, and a role-based Super Admin dashboard. The UI is built with Tailwind CSS v4, Lucide React icons, and follows a strict performance-first, mobile-responsive strategy.

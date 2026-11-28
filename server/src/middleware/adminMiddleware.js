@@ -1,0 +1,15 @@
+const ApiError = require('../utils/ApiError');
+
+const requireSuperAdmin = (req, res, next) => {
+  if (!req.user) {
+    return next(new ApiError(401, 'Not authenticated'));
+  }
+  
+  if (req.user.role !== 'SUPER_ADMIN') {
+    return next(new ApiError(403, 'Forbidden: You do not have permission to perform this action'));
+  }
+
+  next();
+};
+
+module.exports = requireSuperAdmin;

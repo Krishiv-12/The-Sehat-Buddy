@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import {
   Stethoscope,
   Building2,
@@ -16,6 +17,7 @@ const services = [
     title: 'Find Doctors',
     description: 'Consult expert doctors',
     icon: Stethoscope,
+    href: '/doctors',
     color: 'text-teal-600',
     bgColor: 'bg-teal-100',
     cardBg: 'bg-teal-50/50',
@@ -25,6 +27,7 @@ const services = [
     title: 'Hospitals',
     description: 'Find best hospitals near you',
     icon: Building2,
+    href: '/hospitals',
     color: 'text-blue-600',
     bgColor: 'bg-blue-100',
     cardBg: 'bg-blue-50/50',
@@ -34,6 +37,7 @@ const services = [
     title: 'Lab Tests',
     description: 'Book lab tests & health packages',
     icon: FlaskConical,
+    href: '/lab-tests',
     color: 'text-purple-600',
     bgColor: 'bg-purple-100',
     cardBg: 'bg-purple-50/50',
@@ -43,6 +47,7 @@ const services = [
     title: 'Surgeries',
     description: 'Advanced surgical care',
     icon: Scissors,
+    href: '/surgeries',
     color: 'text-rose-500',
     bgColor: 'bg-rose-100',
     cardBg: 'bg-rose-50/50',
@@ -52,6 +57,7 @@ const services = [
     title: 'Senior Care',
     description: 'Compassionate care for elders',
     icon: Users,
+    href: '/care-services',
     color: 'text-orange-500',
     bgColor: 'bg-orange-100',
     cardBg: 'bg-orange-50/50',
@@ -61,6 +67,7 @@ const services = [
     title: 'Women Care',
     description: 'Complete care for women',
     icon: Flower2,
+    href: '/care-services',
     color: 'text-pink-600',
     bgColor: 'bg-pink-100',
     cardBg: 'bg-pink-50/50',
@@ -70,6 +77,7 @@ const services = [
     title: 'Kid Care',
     description: 'Special care for children',
     icon: Baby,
+    href: '/care-services',
     color: 'text-emerald-600',
     bgColor: 'bg-emerald-100',
     cardBg: 'bg-emerald-50/50',
@@ -85,18 +93,22 @@ export const TopServices = () => {
           <h2 className="text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#163a48] sm:text-[24px]">
             Explore Top Services
           </h2>
-          <button className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#398f8b] hover:text-[#2d7370] transition-colors group">
+          <Link
+            to="/care-services"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#398f8b] hover:text-[#2d7370] transition-colors group"
+          >
             View All Services
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
-          </button>
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3 lg:gap-4">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <div
+              <Link
                 key={index}
+                to={service.href}
                 className={cn(
                   "group flex flex-col items-center text-center p-4 lg:p-4 rounded-2xl border border-slate-100 shadow-[0_8px_20px_rgba(28,63,70,0.03)] hover:shadow-[0_12px_24px_-8px_rgba(28,63,70,0.12)] transition-all duration-300 cursor-pointer hover:-translate-y-1",
                   service.cardBg
@@ -117,7 +129,7 @@ export const TopServices = () => {
                 <p className="text-[11px] text-slate-500 leading-relaxed font-medium">
                   {service.description}
                 </p>
-              </div>
+              </Link>
             );
           })}
         </div>

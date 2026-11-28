@@ -28,9 +28,9 @@ const quickLinks = [
 
 const serviceLinks = [
   { label: 'Surgeries', to: '/surgeries' },
-  { label: 'Senior Care', to: '/senior-care' },
-  { label: 'Women Care', to: '/women-care' },
-  { label: 'Kid Care', to: '/kid-care' },
+  { label: 'Care Services (Coming Soon)', to: '/care-services' },
+  { label: 'Senior Care', to: '/care-services' },
+  { label: 'Women & Kid Care', to: '/care-services' },
 ];
 
 const socials = [
