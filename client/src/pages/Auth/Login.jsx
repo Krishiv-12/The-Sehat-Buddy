@@ -14,6 +14,7 @@ export default function Login() {
     password: '',
   });
   const [otp, setOtp] = useState('');
+  const [demoOtp, setDemoOtp] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -36,7 +37,10 @@ export default function Login() {
     }
 
     try {
-      await authService.login(payload);
+      const response = await authService.login(payload);
+      if (response?.data?.demoOtp) {
+        setDemoOtp(response.data.demoOtp);
+      }
       setIsOtpStep(true);
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please check your credentials.');
@@ -151,6 +155,25 @@ export default function Login() {
           </form>
         ) : (
           <form className="mt-8 space-y-6" onSubmit={handleOtpSubmit}>
+            {demoOtp && (
+              <div className="rounded-lg bg-teal-50 p-3.5 border border-teal-200 text-center">
+                <p className="text-xs font-medium text-teal-800">
+                  Demo Mode Active (No SMS/Email Gateway Connected)
+                </p>
+                <div className="mt-1.5 flex items-center justify-center gap-2.5">
+                  <span className="text-sm text-teal-900">
+                    Your OTP is: <strong className="font-mono text-base tracking-widest">{demoOtp}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setOtp(demoOtp)}
+                    className="rounded-md bg-[#398f8b] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#307c79] transition-colors"
+                  >
+                    Auto-fill
+                  </button>
+                </div>
+              </div>
+            )}
             <div>
               <label htmlFor="otp" className="block text-sm font-medium text-slate-700 mb-1">
                 6-Digit OTP

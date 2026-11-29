@@ -41,7 +41,13 @@ class OtpService {
     // Send it to the user (async, non-blocking)
     sendOtpToUser(identifier, otp).catch(console.error);
 
-    return true; // We never return the raw OTP to the controller
+    // When DEMO_OTP_MODE is not explicitly disabled, return demoOtp so deployed demo/testing works without SMS/Email gateway
+    const isDemo = process.env.DEMO_OTP_MODE !== 'false';
+    return {
+      sent: true,
+      isDemo,
+      ...(isDemo ? { demoOtp: otp } : {}),
+    };
   }
 
   static async verifyOtp(identifier, otp, purpose) {

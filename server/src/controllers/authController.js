@@ -28,14 +28,15 @@ exports.register = async (req, res, next) => {
 
     // Generate OTP for verification
     const identifier = email || mobile;
-    await OtpService.generateOtp(identifier, 'LOGIN');
+    const otpResult = await OtpService.generateOtp(identifier, 'LOGIN');
 
     return res.status(201).json(
       new ApiResponse(201, { 
         id: user._id, 
         name: user.name, 
         email: user.email, 
-        mobile: user.mobile 
+        mobile: user.mobile,
+        ...(otpResult?.isDemo ? { demoOtp: otpResult.demoOtp } : {}),
       }, 'User registered successfully')
     );
   } catch (error) {
@@ -77,10 +78,17 @@ exports.login = async (req, res, next) => {
       identifier = email || mobile;
     }
 
-    await OtpService.generateOtp(identifier, 'LOGIN');
+    const otpResult = await OtpService.generateOtp(identifier, 'LOGIN');
 
     return res.status(200).json(
-      new ApiResponse(200, { identifier }, `OTP sent to your registered ${identifier.includes('@') ? 'email' : 'mobile number'}`)
+      new ApiResponse(
+        200,
+        {
+          identifier,
+          ...(otpResult?.isDemo ? { demoOtp: otpResult.demoOtp } : {}),
+        },
+        `OTP sent to your registered ${identifier.includes('@') ? 'email' : 'mobile number'}`
+      )
     );
   } catch (error) {
     next(error);
@@ -160,13 +168,18 @@ exports.resendOtp = async (req, res, next) => {
     const query = identifier.includes('@') ? { email: identifier } : { mobile: identifier };
     const user = await User.findOne(query);
 
+    let otpResult = null;
     if (user) {
-      await OtpService.generateOtp(identifier, purpose);
+      otpResult = await OtpService.generateOtp(identifier, purpose);
     }
 
     // Return a generic response regardless of user existence
     return res.status(200).json(
-      new ApiResponse(200, null, 'If the identifier exists, an OTP has been resent.')
+      new ApiResponse(
+        200,
+        otpResult?.isDemo ? { demoOtp: otpResult.demoOtp } : null,
+        'If the identifier exists, an OTP has been resent.'
+      )
     );
   } catch (error) {
     next(error);
