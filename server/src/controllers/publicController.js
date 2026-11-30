@@ -6,7 +6,7 @@ const ApiResponse = require('../utils/ApiResponse');
 
 exports.getPublicSpecialities = async (req, res, next) => {
   try {
-    const specialities = await Speciality.find({ isActive: true }).sort({ name: 1 });
+    const specialities = await Speciality.find({ isActive: true }).sort({ name: 1 }).lean();
     return res.status(200).json(
       new ApiResponse(200, specialities, 'Specialities retrieved successfully')
     );
@@ -140,16 +140,18 @@ exports.getPublicDoctors = async (req, res, next) => {
       sortObj = { score: { $meta: "textScore" } };
     }
 
-    // 6. Execute Queries
-    const totalDoctors = await Doctor.countDocuments(query);
+    // 6. Execute Queries in Parallel
+    const [totalDoctors, doctors] = await Promise.all([
+      Doctor.countDocuments(query),
+      Doctor.find(query)
+        .select('-__v')
+        .populate('specialities', 'name slug image')
+        .sort(sortObj)
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+    ]);
     const totalPages = Math.ceil(totalDoctors / limit);
-
-    const doctors = await Doctor.find(query)
-      .select('-__v')
-      .populate('specialities', 'name slug image')
-      .sort(sortObj)
-      .skip(skip)
-      .limit(limit);
 
     return res.status(200).json(
       new ApiResponse(200, {
@@ -271,15 +273,17 @@ exports.getPublicHospitals = async (req, res, next) => {
       sortObj = { score: { $meta: "textScore" } };
     }
 
-    const totalHospitals = await Hospital.countDocuments(query);
+    const [totalHospitals, hospitals] = await Promise.all([
+      Hospital.countDocuments(query),
+      Hospital.find(query)
+        .select('-__v')
+        .populate('specialities', 'name slug image')
+        .sort(sortObj)
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+    ]);
     const totalPages = Math.ceil(totalHospitals / limit);
-
-    const hospitals = await Hospital.find(query)
-      .select('-__v')
-      .populate('specialities', 'name slug image')
-      .sort(sortObj)
-      .skip(skip)
-      .limit(limit);
 
     return res.status(200).json(
       new ApiResponse(200, {

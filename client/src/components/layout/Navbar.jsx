@@ -47,14 +47,6 @@ export const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll while the mobile menu is open
-  useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isMobileMenuOpen]);
-
   // Close mobile menu automatically on route change
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -243,7 +235,7 @@ export const Navbar = () => {
       {/* Mobile Menu */}
       <div
         className={cn(
-          'overflow-hidden border-t border-slate-100 bg-white transition-[max-height,opacity] duration-300 ease-in-out xl:hidden',
+          'overflow-hidden border-t border-slate-100 bg-white overscroll-contain transition-[max-height,opacity] duration-300 ease-in-out xl:hidden',
           isMobileMenuOpen
             ? 'max-h-[85vh] overflow-y-auto opacity-100'
             : 'pointer-events-none max-h-0 opacity-0'

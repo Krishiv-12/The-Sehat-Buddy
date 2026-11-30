@@ -1,10 +1,30 @@
 import { api } from '../lib/api';
 
+let cachedSpecialities = null;
+let specialitiesPromise = null;
+
 export const publicService = {
-  // Specialities
+  // Silent warm-up ping to wake backend (e.g., Render free tier cold start)
+  warmUp: () => {
+    api.get('/health').catch(() => {});
+  },
+
+  // Specialities (cached in memory per session)
   getSpecialities: async () => {
-    const response = await api.get('/specialities');
-    return response.data;
+    if (cachedSpecialities) return cachedSpecialities;
+    if (!specialitiesPromise) {
+      specialitiesPromise = api
+        .get('/specialities')
+        .then((response) => {
+          cachedSpecialities = response.data;
+          return cachedSpecialities;
+        })
+        .catch((err) => {
+          specialitiesPromise = null;
+          throw err;
+        });
+    }
+    return specialitiesPromise;
   },
 
   // Doctors
