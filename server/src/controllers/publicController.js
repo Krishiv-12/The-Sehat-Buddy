@@ -58,12 +58,17 @@ exports.getPublicDoctors = async (req, res, next) => {
 
     // 4. Filters
     if (req.query.speciality) {
-      // Find speciality by slug or name
+      const mongoose = require('mongoose');
+      const specOrConditions = [
+        { slug: req.query.speciality },
+        { name: { $regex: new RegExp(`^${escapeRegExp(req.query.speciality)}$`, 'i') } }
+      ];
+      if (mongoose.Types.ObjectId.isValid(req.query.speciality)) {
+        specOrConditions.push({ _id: req.query.speciality });
+      }
+      // Find speciality by slug, name, or ObjectId
       const spec = await Speciality.findOne({
-        $or: [
-          { slug: req.query.speciality },
-          { name: req.query.speciality }
-        ],
+        $or: specOrConditions,
         isActive: true
       });
       if (spec) {

@@ -107,9 +107,17 @@ export default function HospitalsList() {
             {hospitals.map((hospital) => (
               <div key={hospital._id} className="flex flex-col rounded-[8px] bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border border-slate-100 transition-shadow hover:shadow-md">
                 
-                {/* Hospital Image Placeholder */}
-                <div className="h-48 w-full rounded-md bg-slate-100 mb-4 flex items-center justify-center border border-slate-200">
-                  <Building2 className="h-12 w-12 text-slate-300" />
+                {/* Hospital Image / Cover */}
+                <div className="h-48 w-full rounded-md bg-slate-100 mb-4 flex items-center justify-center border border-slate-200 overflow-hidden">
+                  {hospital.coverImage || hospital.logo ? (
+                    <img
+                      src={hospital.coverImage || hospital.logo}
+                      alt={hospital.name}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <Building2 className="h-12 w-12 text-slate-300" />
+                  )}
                 </div>
 
                 <div className="flex-1 flex flex-col">
@@ -120,9 +128,9 @@ export default function HospitalsList() {
                   </Link>
                   
                   <div className="mt-2 flex items-start gap-1.5 text-sm text-slate-600">
-                    <MapPin className="h-4 w-4 shrink-0 mt-0.5 text-slate-400" />
+                    <MapPin className="h-4 w-4 shrink-0 mt-0.5 text-[#398f8b]" />
                     <span className="line-clamp-2">
-                      {hospital.address?.street}, {hospital.address?.city}, {hospital.address?.state}
+                      {[hospital.address, hospital.locality, hospital.city, hospital.state].filter(Boolean).join(', ')}
                     </span>
                   </div>
 

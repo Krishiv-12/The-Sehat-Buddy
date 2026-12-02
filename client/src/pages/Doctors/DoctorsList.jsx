@@ -135,9 +135,17 @@ export default function DoctorsList() {
                       type="radio"
                       className="h-4 w-4 border-slate-300 text-[#398f8b] focus:ring-[#398f8b]"
                       checked={selectedSpeciality === ''}
-                      onChange={() => setSelectedSpeciality('')}
+                      onChange={() => {
+                        setSelectedSpeciality('');
+                        setSearchParams((prev) => {
+                          if (searchTerm) prev.set('search', searchTerm);
+                          else prev.delete('search');
+                          prev.delete('speciality');
+                          return prev;
+                        });
+                      }}
                     />
-                    <label htmlFor="spec-all" className="ml-2 block text-sm text-slate-600">
+                    <label htmlFor="spec-all" className="ml-2 block text-sm text-slate-600 cursor-pointer">
                       All Specialities
                     </label>
                   </div>
@@ -148,10 +156,18 @@ export default function DoctorsList() {
                         name="speciality"
                         type="radio"
                         className="h-4 w-4 border-slate-300 text-[#398f8b] focus:ring-[#398f8b]"
-                        checked={selectedSpeciality === spec._id}
-                        onChange={() => setSelectedSpeciality(spec._id)}
+                        checked={selectedSpeciality === spec.slug || selectedSpeciality === spec._id}
+                        onChange={() => {
+                          setSelectedSpeciality(spec.slug);
+                          setSearchParams((prev) => {
+                            if (searchTerm) prev.set('search', searchTerm);
+                            else prev.delete('search');
+                            prev.set('speciality', spec.slug);
+                            return prev;
+                          });
+                        }}
                       />
-                      <label htmlFor={`spec-${spec._id}`} className="ml-2 block text-sm text-slate-600">
+                      <label htmlFor={`spec-${spec._id}`} className="ml-2 block text-sm text-slate-600 cursor-pointer">
                         {spec.name}
                       </label>
                     </div>
@@ -191,12 +207,12 @@ export default function DoctorsList() {
                       {doctor.profileImage ? (
                         <img 
                           src={doctor.profileImage} 
-                          alt={`Dr. ${doctor.userId?.name}`} 
+                          alt={`Dr. ${doctor.firstName} ${doctor.lastName}`} 
                           className="h-[100px] w-[100px] object-cover rounded-full border border-slate-100"
                         />
                       ) : (
-                        <div className="h-[100px] w-[100px] rounded-full bg-slate-100 flex items-center justify-center border border-slate-200">
-                          <User className="h-10 w-10 text-slate-400" />
+                        <div className="h-[100px] w-[100px] rounded-full bg-teal-50 flex items-center justify-center border border-teal-100 text-[#398f8b] font-bold text-xl">
+                          {doctor.firstName?.[0]}{doctor.lastName?.[0]}
                         </div>
                       )}
                     </div>
@@ -206,18 +222,19 @@ export default function DoctorsList() {
                       <div>
                         <Link to={`/doctors/${doctor._id}`} className="inline-block group">
                           <h3 className="text-lg font-bold text-[#398f8b] group-hover:text-[#307c79] flex items-center gap-1 transition-colors">
-                            Dr. {doctor.userId?.name}
+                            Dr. {doctor.firstName} {doctor.lastName}
                           </h3>
                         </Link>
                         <p className="text-sm font-medium text-slate-700 mt-1">
-                          {doctor.speciality?.name}
+                          {doctor.specialities?.map((s) => s.name).join(', ') || 'General Specialist'}
                         </p>
                         <p className="text-sm text-slate-500 mt-1">
-                          {doctor.experienceYears} Years Experience
+                          {doctor.experience} {doctor.experience === 1 ? 'Year' : 'Years'} Experience
+                          {doctor.locations?.[0]?.city ? ` • ${doctor.locations[0].locality ? `${doctor.locations[0].locality}, ` : ''}${doctor.locations[0].city}` : ''}
                         </p>
                         
                         <div className="mt-3 flex flex-wrap gap-2 text-sm text-slate-600">
-                          {doctor.qualifications?.slice(0, 2).map((q, i) => (
+                          {doctor.qualifications?.slice(0, 3).map((q, i) => (
                             <span key={i} className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
                               {q}
                             </span>
