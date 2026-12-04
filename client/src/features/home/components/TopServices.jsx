@@ -87,15 +87,20 @@ const services = [
 
 export const TopServices = () => {
   return (
-    <section className="py-6 md:py-8 bg-white relative">
+    <section className="bg-white py-12 md:py-16 relative">
       <Container>
-        <div className="flex flex-row items-center justify-between mb-8 lg:mb-10">
-          <h2 className="text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#163a48] sm:text-[24px]">
-            Explore Top Services
-          </h2>
+        <div className="flex flex-row items-end justify-between mb-8 lg:mb-10">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#398f8b]">
+              Healthcare Services
+            </span>
+            <h2 className="mt-1 text-[22px] font-bold leading-[1.2] tracking-[-0.02em] text-[#142c3d] sm:text-[26px]">
+              Explore Top Services
+            </h2>
+          </div>
           <Link
             to="/care-services"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#398f8b] hover:text-[#2d7370] transition-colors group"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#398f8b] hover:text-[#246c68] transition-colors group"
           >
             View All Services
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />

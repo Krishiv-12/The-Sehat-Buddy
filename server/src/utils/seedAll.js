@@ -93,6 +93,7 @@ const seedAll = async () => {
         state: 'Karnataka',
         pincode: '560076',
         hospitalType: 'MULTISPECIALITY',
+        coverImage: 'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&q=80&w=900&h=500',
         establishedYear: 2006,
         numberOfBeds: 280,
         specialities: [specMap['Cardiologist'], specMap['Orthopedic'], specMap['Neurologist'], specMap['General Surgeon']],
@@ -112,6 +113,7 @@ const seedAll = async () => {
         state: 'Delhi',
         pincode: '110076',
         hospitalType: 'SUPERSPECIALITY',
+        coverImage: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=900&h=500',
         establishedYear: 1996,
         numberOfBeds: 710,
         specialities: [specMap['Cardiologist'], specMap['Oncologist'], specMap['Gastroenterologist'], specMap['Nephrologist']],
@@ -131,6 +133,7 @@ const seedAll = async () => {
         state: 'Maharashtra',
         pincode: '400053',
         hospitalType: 'SUPERSPECIALITY',
+        coverImage: 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&q=80&w=900&h=500',
         establishedYear: 2009,
         numberOfBeds: 750,
         specialities: [specMap['Gynecologist'], specMap['Pediatrician'], specMap['Dermatologist'], specMap['Endocrinologist']],
@@ -150,6 +153,7 @@ const seedAll = async () => {
         state: 'Delhi',
         pincode: '110017',
         hospitalType: 'MULTISPECIALITY',
+        coverImage: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&q=80&w=900&h=500',
         establishedYear: 2006,
         numberOfBeds: 530,
         specialities: [specMap['Ophthalmologist'], specMap['ENT Specialist'], specMap['Pulmonologist'], specMap['General Physician']],
@@ -161,22 +165,28 @@ const seedAll = async () => {
 
     const hospitalDocs = [];
     let hospCreated = 0;
+    let hospUpdated = 0;
     for (const h of hospitalsData) {
       const slug = slugify(h.name);
       let doc = await Hospital.findOne({ $or: [{ name: h.name }, { slug }] });
       if (!doc) {
         doc = await Hospital.create({ ...h, slug, isActive: true });
         hospCreated++;
+      } else if (!doc.coverImage && h.coverImage) {
+        doc.coverImage = h.coverImage;
+        await doc.save();
+        hospUpdated++;
       }
       hospitalDocs.push(doc);
     }
-    console.log(`Hospitals ready (${hospCreated} newly created, ${hospitalDocs.length} total).`);
+    console.log(`Hospitals ready (${hospCreated} newly created, ${hospUpdated} images updated, ${hospitalDocs.length} total).`);
 
     // 4. Seed Doctors
     const doctorsData = [
       {
         firstName: 'Ananya',
         lastName: 'Sharma',
+        profileImage: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400&h=400',
         gender: 'FEMALE',
         specialities: [specMap['Cardiologist']],
         qualifications: ['MBBS', 'MD (Medicine)', 'DM (Cardiology)'],
@@ -206,6 +216,7 @@ const seedAll = async () => {
       {
         firstName: 'Rajesh',
         lastName: 'Verma',
+        profileImage: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=400&h=400',
         gender: 'MALE',
         specialities: [specMap['Orthopedic'], specMap['General Surgeon']],
         qualifications: ['MBBS', 'MS (Orthopedics)'],
@@ -235,6 +246,7 @@ const seedAll = async () => {
       {
         firstName: 'Priya',
         lastName: 'Nair',
+        profileImage: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400&h=400',
         gender: 'FEMALE',
         specialities: [specMap['Dermatologist']],
         qualifications: ['MBBS', 'MD (Dermatology, Venereology & Leprosy)'],
@@ -264,6 +276,7 @@ const seedAll = async () => {
       {
         firstName: 'Vikram',
         lastName: 'Mehta',
+        profileImage: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400&h=400',
         gender: 'MALE',
         specialities: [specMap['General Physician']],
         qualifications: ['MBBS', 'MD (Internal Medicine)'],
@@ -294,6 +307,7 @@ const seedAll = async () => {
       {
         firstName: 'Meera',
         lastName: 'Kulkarni',
+        profileImage: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&q=80&w=400&h=400',
         gender: 'FEMALE',
         specialities: [specMap['Gynecologist']],
         qualifications: ['MBBS', 'MS (Obstetrics & Gynecology)'],
@@ -322,6 +336,7 @@ const seedAll = async () => {
       {
         firstName: 'Arjun',
         lastName: 'Rao',
+        profileImage: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=400&h=400',
         gender: 'MALE',
         specialities: [specMap['Pediatrician']],
         qualifications: ['MBBS', 'MD (Pediatrics)'],
@@ -351,14 +366,19 @@ const seedAll = async () => {
     ];
 
     let docCreated = 0;
+    let docUpdated = 0;
     for (const d of doctorsData) {
       const existing = await Doctor.findOne({ registrationNumber: d.registrationNumber });
       if (!existing) {
         await Doctor.create({ ...d, isActive: true });
         docCreated++;
+      } else if (!existing.profileImage && d.profileImage) {
+        existing.profileImage = d.profileImage;
+        await existing.save();
+        docUpdated++;
       }
     }
-    console.log(`Doctors ready (${docCreated} newly created).`);
+    console.log(`Doctors ready (${docCreated} newly created, ${docUpdated} images updated).`);
 
     // 5. Seed Lab Tests
     const labTestsData = [
@@ -543,7 +563,23 @@ const seedAll = async () => {
       {
         title: '5 Daily Habits for a Stronger, Healthier Heart',
         excerpt: 'Simple, science-backed lifestyle changes you can start today to reduce cardiovascular risk and boost energy.',
-        content: `Heart disease remains one of the most preventable chronic conditions when addressed early. Start with 30 minutes of brisk walking daily, swap refined carbs for whole grains and fiber, keep sodium under 5g/day, prioritize 7-8 hours of quality sleep, and get your blood pressure and lipid profile checked annually.\n\nIf you experience chest tightness, unusual fatigue, or shortness of breath, consult a cardiologist promptly.`,
+        content: `<h2>Why Daily Habits Matter for Heart Health</h2>
+<p>Cardiovascular disease remains one of the leading health concerns worldwide, yet up to 80% of premature heart issues can be prevented through consistent everyday choices. You do not need extreme routines—small, sustainable habits compound over time.</p>
+<h2>1. Move for at Least 30 Minutes a Day</h2>
+<p>Brisk walking, cycling, or swimming strengthens your heart muscle, improves blood circulation, and lowers resting blood pressure. Aim for 150 minutes of moderate aerobic activity per week.</p>
+<h2>2. Prioritize Whole, Fiber-Rich Foods</h2>
+<ul>
+  <li><strong>Eat more soluble fiber:</strong> Oats, lentils, apples, and leafy greens help lower LDL (bad) cholesterol.</li>
+  <li><strong>Choose healthy fats:</strong> Replace deep-fried snacks with walnuts, almonds, flaxseeds, and olive or mustard oil.</li>
+  <li><strong>Limit sodium:</strong> Keep daily salt intake under 5 grams (about 1 teaspoon) to protect blood vessels.</li>
+</ul>
+<h2>3. Protect Your Sleep Schedule</h2>
+<p>Adults who consistently sleep fewer than 6 hours a night face higher risks of hypertension and inflammation. Aim for 7 to 8 hours of uninterrupted sleep in a cool, dark room.</p>
+<h2>4. Manage Daily Stress</h2>
+<p>Chronic stress keeps cortisol and adrenaline elevated. Ten minutes of deep breathing, meditation, or an evening walk without screens can significantly calm your nervous system.</p>
+<h2>5. Schedule Annual Preventive Screenings</h2>
+<p>High blood pressure and high cholesterol often have zero early symptoms. Check your Blood Pressure, Lipid Profile, and Fasting Glucose at least once a year—and consult a cardiologist promptly if you experience chest tightness, unusual fatigue, or shortness of breath.</p>`,
+        featuredImage: 'https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&q=80&w=700&h=450',
         category: 'Heart Health',
         tags: ['Cardiology', 'Lifestyle', 'Prevention'],
         speciality: specMap['Cardiologist'],
@@ -552,7 +588,23 @@ const seedAll = async () => {
       {
         title: 'Understanding HbA1c: What Your 3-Month Blood Sugar Score Means',
         excerpt: 'Learn how HbA1c differs from fasting sugar tests and what target ranges doctors recommend.',
-        content: `Unlike a daily finger-prick glucose reading that reflects only one moment, HbA1c measures the percentage of hemoglobin coated with sugar over the past 8 to 12 weeks.\n\n- Below 5.7%: Normal\n- 5.7% to 6.4%: Prediabetes\n- 6.5% or higher: Diabetes\n\nPairing regular HbA1c monitoring with balanced meals and strength training helps prevent long-term complications.`,
+        content: `<h2>What Is an HbA1c Test?</h2>
+<p>Unlike a daily finger-prick blood sugar test that only captures your glucose level at one specific moment, the <strong>HbA1c (Glycated Hemoglobin)</strong> test measures your average blood sugar over the past 2 to 3 months.</p>
+<h2>How to Read Your HbA1c Result</h2>
+<ul>
+  <li><strong>Below 5.7%:</strong> Normal blood sugar range</li>
+  <li><strong>5.7% to 6.4%:</strong> Prediabetes (early warning stage—reversible with lifestyle changes)</li>
+  <li><strong>6.5% or higher:</strong> Diabetes (requires medical evaluation and structured management)</li>
+</ul>
+<h2>Why Doctors Rely on HbA1c</h2>
+<p>Because red blood cells live for roughly 90–120 days, glucose attaching to hemoglobin gives an accurate long-term picture that cannot be skewed by eating lightly the day before your test. No fasting is required to take an HbA1c blood test.</p>
+<h2>Practical Steps to Lower HbA1c Safely</h2>
+<ul>
+  <li>Pair carbohydrates with protein and fiber (e.g., dal, paneer, salads) to avoid sharp glucose spikes.</li>
+  <li>Take a 15-minute walk after lunch and dinner to help muscles absorb glucose naturally.</li>
+  <li>Check HbA1c every 3 to 6 months under an Endocrinologist or General Physician's guidance.</li>
+</ul>`,
+        featuredImage: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=700&h=450',
         category: 'Diabetes Care',
         tags: ['Diabetes', 'HbA1c', 'Lab Tests'],
         speciality: specMap['Endocrinologist'],
@@ -561,7 +613,19 @@ const seedAll = async () => {
       {
         title: 'When Should You Consider Knee Replacement Surgery?',
         excerpt: 'Key signs that conservative physiotherapy is no longer enough and how modern joint implants restore mobility.',
-        content: `Many patients live with chronic knee pain longer than necessary. If knee stiffness prevents walking short distances, wakes you up at night, or fails to improve after physiotherapy and weight management, an orthopedic evaluation is recommended.\n\nModern robotic-assisted and precision knee implants allow assisted walking within 48 hours of surgery.`,
+        content: `<h2>Living With Chronic Knee Pain</h2>
+<p>Osteoarthritis and age-related cartilage wear can gradually turn everyday movements—like climbing stairs, getting out of a chair, or taking morning walks—into painful struggles. While early stages respond well to physiotherapy and medication, advanced joint damage may need surgical care.</p>
+<h2>5 Signs It May Be Time to Consult an Orthopedic Surgeon</h2>
+<ul>
+  <li>Pain persists even while resting or wakes you up at night.</li>
+  <li>Stiffness and swelling limit walking short distances without support.</li>
+  <li>Physiotherapy, weight management, and pain relief medications no longer provide lasting relief.</li>
+  <li>X-rays show severe bone-on-bone joint space narrowing.</li>
+  <li>Knee pain is forcing you to give up daily independence and social activities.</li>
+</ul>
+<h2>What Modern Recovery Looks Like</h2>
+<p>With precision surgical techniques and sterile modular operating theaters, most patients begin assisted walking within 24 to 48 hours after surgery and return to normal daily routines within 6 to 12 weeks of guided physiotherapy.</p>`,
+        featuredImage: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=700&h=450',
         category: 'Orthopedics',
         tags: ['Knee Pain', 'Arthritis', 'Surgery'],
         speciality: specMap['Orthopedic'],
@@ -570,7 +634,17 @@ const seedAll = async () => {
       {
         title: 'Essential Preventive Health Checkups by Age Group',
         excerpt: 'A practical annual checklist for adults in their 20s, 30s, 40s, and 50+.',
-        content: `Preventive screening catches silent conditions like thyroid imbalance, vitamin deficiencies, high cholesterol, and fatty liver before symptoms appear.\n\n- 20s–30s: Annual CBC, Vitamin D/B12, Blood Pressure\n- 30s–40s: Add Lipid Profile, Thyroid (TFT), HbA1c, LFT/KFT\n- 50+: Add annual cardiac screening and age-specific cancer screenings.`,
+        content: `<h2>Why Preventive Screening Saves Lives</h2>
+<p>Many common conditions—such as thyroid imbalance, vitamin deficiencies, high cholesterol, prediabetes, and fatty liver—develop silently for years before causing noticeable symptoms. A simple annual checkup detects them early when treatment is easiest and least expensive.</p>
+<h2>Recommended Checklist by Age</h2>
+<ul>
+  <li><strong>In Your 20s &amp; 30s:</strong> Complete Blood Count (CBC), Blood Pressure, Vitamin D &amp; B12, Fasting Blood Sugar, and BMI check every 1–2 years.</li>
+  <li><strong>In Your 30s &amp; 40s:</strong> Add annual Lipid Profile, Thyroid Function Test (T3, T4, TSH), HbA1c, Liver Function Test (LFT), and Kidney Function Test (KFT).</li>
+  <li><strong>50 &amp; Above:</strong> Continue annual metabolic &amp; cardiac screening (ECG / Echo as advised), bone density check, eye exam, and age-appropriate cancer screenings.</li>
+</ul>
+<h2>Prepare for Your Next Checkup</h2>
+<p>Most blood panels such as Lipid Profile and Fasting Glucose require 10–12 hours of overnight fasting (plain water is fine). You can easily book home sample collection from the Lab Tests section on Sehat Buddy.</p>`,
+        featuredImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=700&h=450',
         category: 'Preventive Care',
         tags: ['Checkup', 'Wellness', 'Diagnostics'],
         speciality: specMap['General Physician'],
@@ -579,6 +653,7 @@ const seedAll = async () => {
     ];
 
     let artCreated = 0;
+    let artUpdated = 0;
     for (const a of articlesData) {
       const slug = slugify(a.title);
       const existing = await HealthContent.findOne({ slug });
@@ -592,9 +667,23 @@ const seedAll = async () => {
           publishedAt: new Date(),
         });
         artCreated++;
+      } else {
+        let changed = false;
+        if (!existing.featuredImage && a.featuredImage) {
+          existing.featuredImage = a.featuredImage;
+          changed = true;
+        }
+        if (existing.content.length < a.content.length) {
+          existing.content = a.content;
+          changed = true;
+        }
+        if (changed) {
+          await existing.save();
+          artUpdated++;
+        }
       }
     }
-    console.log(`Health Content ready (${artCreated} newly created).`);
+    console.log(`Health Content ready (${artCreated} newly created, ${artUpdated} updated).`);
 
     console.log('\nAll seed data populated successfully!');
     process.exit(0);

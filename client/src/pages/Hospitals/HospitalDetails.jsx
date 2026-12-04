@@ -139,7 +139,7 @@ export default function HospitalDetails() {
         {/* Hero Banner & Identity Header */}
         <div className="overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-[0_4px_20px_rgba(15,23,42,0.04)]">
           {/* Cover Header */}
-          <div className="relative h-48 sm:h-64 w-full bg-gradient-to-r from-teal-800 via-[#398f8b] to-slate-800 flex items-center justify-center overflow-hidden">
+          <div className="relative h-40 sm:h-56 md:h-64 w-full bg-gradient-to-r from-teal-800 via-[#398f8b] to-slate-800 flex items-center justify-center overflow-hidden">
             {hospital.coverImage ? (
               <img
                 src={hospital.coverImage}
@@ -148,56 +148,58 @@ export default function HospitalDetails() {
               />
             ) : (
               <div className="absolute inset-0 opacity-15 flex items-center justify-center">
-                <Building2 className="h-64 w-64 text-white transform -rotate-12" />
+                <Building2 className="h-52 w-52 sm:h-64 sm:w-64 text-white transform -rotate-12" />
               </div>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
           </div>
 
           {/* Identity Body */}
-          <div className="relative px-6 sm:px-8 pb-6 sm:pb-8 pt-4">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 -mt-16 sm:-mt-20">
-              {/* Logo / Badge */}
-              <div className="flex items-end gap-4">
-                <div className="h-24 w-24 sm:h-28 sm:w-28 rounded-2xl bg-white p-2 border-2 border-white shadow-lg overflow-hidden flex items-center justify-center shrink-0">
+          <div className="relative px-4 sm:px-8 pb-6 sm:pb-8 pt-4 sm:pt-5">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+              {/* Logo + Badges + Title */}
+              <div className="flex flex-col sm:flex-row sm:items-end gap-4 min-w-0 flex-1">
+                <div className="-mt-12 sm:-mt-16 h-20 w-20 sm:h-24 sm:w-24 rounded-2xl bg-white p-2 border-2 border-white shadow-lg overflow-hidden flex items-center justify-center shrink-0 relative z-10">
                   {hospital.logo ? (
                     <img src={hospital.logo} alt={hospName} className="h-full w-full object-contain" />
                   ) : (
                     <div className="h-full w-full rounded-xl bg-teal-50 flex items-center justify-center text-[#398f8b]">
-                      <Building2 className="h-12 w-12" />
+                      <Building2 className="h-10 w-10 sm:h-11 sm:w-11" />
                     </div>
                   )}
                 </div>
 
-                <div className="mb-1">
+                <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#398f8b]/10 text-[#246c68] border border-[#398f8b]/20">
+                    <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-[#398f8b]/10 text-[#246c68] border border-[#398f8b]/20">
                       {formatHospitalType(hospital.hospitalType)}
                     </span>
                     {hospital.is24x7 && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        <Clock className="h-3 w-3" /> 24x7 Open
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <Clock className="h-3 w-3 shrink-0" /> 24x7 Open
                       </span>
                     )}
                     {hospital.emergencyAvailable && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
-                        <ShieldCheck className="h-3 w-3" /> Emergency Care
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                        <ShieldCheck className="h-3 w-3 shrink-0" /> Emergency Care
                       </span>
                     )}
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">{hospName}</h1>
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 mt-2 break-words">
+                    {hospName}
+                  </h1>
                 </div>
               </div>
 
               {/* Book Action Button */}
-              <div className="shrink-0 flex items-center gap-3">
+              <div className="shrink-0 w-full lg:w-auto">
                 <button
                   type="button"
                   onClick={() => {
                     setSelectedDoctorForBooking(null);
                     setIsBookingModalOpen(true);
                   }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#398f8b] px-6 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-[#307c79] hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#398f8b] focus:ring-offset-2"
+                  className="w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#398f8b] px-6 py-3 sm:py-3.5 text-sm font-semibold text-white shadow-md hover:bg-[#307c79] hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#398f8b] focus:ring-offset-2"
                 >
                   <Calendar className="h-4 w-4" />
                   Book Hospital Appointment
@@ -299,7 +301,7 @@ export default function HospitalDetails() {
                   Facilities & Infrastructure
                 </h2>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                   {hospital.facilities.map((facility, idx) => (
                     <div
                       key={idx}
@@ -352,10 +354,10 @@ export default function HospitalDetails() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 w-full sm:w-auto">
                           <Link
                             to={`/doctors/${doc._id}`}
-                            className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                            className="flex-1 sm:flex-none text-center px-3 py-2 sm:py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                           >
                             View Profile
                           </Link>
@@ -365,7 +367,7 @@ export default function HospitalDetails() {
                               setSelectedDoctorForBooking(doc);
                               setIsBookingModalOpen(true);
                             }}
-                            className="px-3.5 py-1.5 rounded-lg bg-[#398f8b] text-xs font-semibold text-white hover:bg-[#307c79]"
+                            className="flex-1 sm:flex-none text-center px-3.5 py-2 sm:py-1.5 rounded-lg bg-[#398f8b] text-xs font-semibold text-white hover:bg-[#307c79]"
                           >
                             Book
                           </button>
@@ -406,9 +408,9 @@ export default function HospitalDetails() {
                     <div className="h-8 w-8 rounded-lg bg-teal-50 text-[#398f8b] flex items-center justify-center shrink-0">
                       <Mail className="h-4 w-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs text-slate-400">Email</p>
-                      <a href={`mailto:${hospital.email}`} className="font-semibold text-slate-800 hover:text-[#398f8b] truncate block max-w-[200px]">
+                      <a href={`mailto:${hospital.email}`} className="font-semibold text-slate-800 hover:text-[#398f8b] break-all block">
                         {hospital.email}
                       </a>
                     </div>

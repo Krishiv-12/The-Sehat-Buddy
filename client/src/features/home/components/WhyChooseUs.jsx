@@ -133,7 +133,7 @@ export const WhyChooseUs = ({
   onWatchVideo,
 }) => {
   return (
-    <section className="bg-white py-6 md:py-8">
+    <section className="border-y border-teal-100/60 bg-[#f6fbfa] py-12 md:py-10">
       <Container>
         <div className="relative overflow-hidden rounded-[22px] border border-[#eaf2f2] bg-[#f5fbfb] shadow-[0_8px_30px_rgba(31,93,94,0.04)]">
           <div className="flex flex-col lg:min-h-[310px] lg:flex-row">
