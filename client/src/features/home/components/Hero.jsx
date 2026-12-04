@@ -67,16 +67,6 @@ export const Hero = () => {
               {/* Soft frame behind the photo */}
               <div className="pointer-events-none absolute -inset-3 sm:-inset-5 -z-10 rounded-[2rem] bg-gradient-to-br from-teal-100/60 to-white" />
 
-              {/* Dot-grid texture (desktop) */}
-              <div
-                className="pointer-events-none absolute -left-6 -top-8 -z-10 hidden h-24 w-24 lg:block"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(circle, #8ecdc8 1.5px, transparent 1.5px)',
-                  backgroundSize: '14px 14px',
-                }}
-              />
-
               <ShieldCheck
                 className="pointer-events-none absolute -right-8 top-1/2 -z-10 hidden h-56 w-56 -translate-y-1/2 text-teal-500/[0.06] lg:block"
                 strokeWidth={1}
