@@ -7,108 +7,56 @@ import {
 } from 'lucide-react';
 import { Container } from '../../../components/common/Container';
 
-/** Joins conditional class names, skipping falsy values. */
-const cx = (...classes) => classes.filter(Boolean).join(' ');
-
 const DEFAULT_FEATURES = [
   {
     title: 'Verified Healthcare Professionals',
-    description: 'All doctors are verified and experienced.',
+    description: 'Every doctor and clinic is background-checked and licensed.',
     icon: ShieldCheck,
   },
   {
     title: 'Easy & Fast Bookings',
-    description: 'Book appointments in just a few clicks.',
+    description: 'Request doctor, hospital, or lab appointments in clicks.',
     icon: CalendarDays,
   },
   {
     title: 'Secure & Reliable',
-    description: 'Your data is safe with us.',
+    description: 'Your health records and personal data stay protected.',
     icon: LockKeyhole,
   },
   {
     title: 'Comprehensive Care',
-    description: 'All your healthcare needs at one place.',
+    description: 'Doctors, diagnostics, and surgical care in one place.',
     icon: MonitorCheck,
   },
 ];
 
-/**
- * Border between feature cards: a top divider on mobile (stacked),
- * a left divider from `sm` up (row layout) — skipped on the first card.
- */
-const getFeatureBorderClass = (isFirst) =>
-  isFirst ? '' : 'border-t border-[#dce9e8] sm:border-l sm:border-t-0';
-
-const FeatureCard = ({ icon: Icon, title, description, isFirst }) => (
-  <div
-    className={cx(
-      'flex h-full flex-col items-center px-5 text-center lg:px-4 xl:px-5',
-      getFeatureBorderClass(isFirst)
-    )}
-  >
-    <div className="mb-4 flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-[#e1f4f2] text-[#168c87]">
-      <Icon className="h-[25px] w-[25px]" strokeWidth={1.7} />
+const FeatureCard = ({ icon: Icon, title, description }) => (
+  <div className="flex flex-col items-start rounded-2xl border border-teal-100/80 bg-white/90 p-4 sm:p-5 text-left shadow-sm transition-all duration-200 hover:border-[#398f8b]/30 hover:shadow-md">
+    <div className="mb-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e1f4f2] text-[#168c87]">
+      <Icon className="h-5 w-5" strokeWidth={1.9} />
     </div>
 
-    <h3 className="max-w-[200px] text-[20px] font-bold leading-[1] text-[#173b49] sm:text-[12px] xl:text-[13px]"> 
+    <h3 className="text-[14.5px] sm:text-[15px] font-bold leading-snug text-[#142c3d]">
       {title}
     </h3>
 
-    <p className="mt-2 max-w-[145px] text-[12px] font-medium leading-[1.55] text-[#71858c] sm:text-[9.5px] xl:text-[10px]">
+    <p className="mt-1.5 text-[12.5px] sm:text-[13px] font-medium leading-relaxed text-slate-500">
       {description}
     </p>
   </div>
 );
 
-const PlayButton = ({ brand, videoLabel, onClick }) => (
-  <div className="absolute right-[8%] top-[36%] z-20 flex flex-col items-center sm:right-[10%] lg:right-[8%] lg:top-[34%]">
-    {/* Outer rings */}
-    <div className="absolute h-[76px] w-[76px] rounded-full border border-white/30" aria-hidden="true" />
-    <div className="absolute h-[62px] w-[62px] rounded-full border border-white/40" aria-hidden="true" />
-
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={`Watch how ${brand} works`}
-      className="relative z-10 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-white text-[#269c98] shadow-[0_6px_20px_rgba(26,102,100,0.16)] transition-all duration-300 hover:scale-105 hover:shadow-[0_8px_25px_rgba(26,102,100,0.25)]"
-    >
-      <Play className="ml-0.5 h-[17px] w-[17px]" fill="currentColor" strokeWidth={0} />
-    </button>
-
-    <p className="mt-5 w-[105px] text-center text-[10px] leading-[1.45] text-[#173c4a] sm:text-[11px]">
-      {videoLabel ?? (
-        <>
-          Watch how
-          <br />
-          <span className="font-bold">{brand}</span>
-          <br />
-          works for you
-        </>
-      )}
-    </p>
-  </div>
-);
-
 const VisualPanel = ({ brand, imageSrc, videoLabel, onWatchVideo }) => (
-  <div className="relative h-[310px] w-full overflow-hidden sm:h-[340px] lg:h-auto lg:w-[38%] lg:min-w-[380px]">
-    <div className="absolute inset-0 bg-[#eff9f8]" aria-hidden="true" />
+  <div className="relative h-[260px] w-full overflow-hidden sm:h-[310px] lg:h-auto lg:w-[40%] lg:min-w-[360px]">
+    <div className="absolute inset-0 bg-[#eaf6f5]" aria-hidden="true" />
 
-    {/* Main organic teal shape */}
     <div
       className="absolute -left-[18%] bottom-[-8%] h-[88%] w-[108%] rotate-[-3deg] rounded-[42%_58%_48%_52%/55%_48%_52%_45%] bg-[#bfe9e5]"
       aria-hidden="true"
     />
 
-    {/* Soft inner organic shape */}
     <div
       className="absolute -left-[10%] bottom-[-3%] h-[78%] w-[94%] rotate-[-2deg] rounded-[48%_52%_50%_50%/58%_44%_56%_42%] bg-[#ccefeb]"
-      aria-hidden="true"
-    />
-
-    {/* Very subtle highlight */}
-    <div
-      className="absolute left-[8%] top-[18%] h-[170px] w-[170px] rounded-full bg-white/20 blur-3xl"
       aria-hidden="true"
     />
 
@@ -117,11 +65,28 @@ const VisualPanel = ({ brand, imageSrc, videoLabel, onWatchVideo }) => (
         src={imageSrc}
         alt={`${brand} doctor using a tablet`}
         loading="lazy"
-        className="absolute bottom-0 left-[3%] z-10 h-[94%] w-auto max-w-none object-contain object-bottom sm:left-[5%] lg:left-[2%]"
+        className="absolute bottom-0 left-[2%] z-10 h-[92%] w-auto max-w-none object-contain object-bottom sm:left-[6%] lg:left-[2%]"
       />
     )}
 
-    <PlayButton brand={brand} videoLabel={videoLabel} onClick={onWatchVideo} />
+    <div className="absolute right-5 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center sm:right-8 lg:right-6">
+      <button
+        type="button"
+        onClick={onWatchVideo}
+        aria-label={`Watch how ${brand} works`}
+        className="relative flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#269c98] shadow-[0_8px_24px_rgba(26,102,100,0.2)] ring-4 ring-white/50 transition-all duration-300 hover:scale-105"
+      >
+        <Play className="ml-0.5 h-4 w-4" fill="currentColor" strokeWidth={0} />
+      </button>
+
+      <p className="mt-2.5 max-w-[110px] rounded-lg bg-white/80 px-2 py-1 text-center text-[10.5px] leading-tight text-[#173c4a] backdrop-blur-sm">
+        {videoLabel ?? (
+          <>
+            Watch how <span className="font-bold">{brand}</span> works
+          </>
+        )}
+      </p>
+    </div>
   </div>
 );
 
@@ -133,10 +98,10 @@ export const WhyChooseUs = ({
   onWatchVideo,
 }) => {
   return (
-    <section className="border-y border-teal-100/60 bg-[#f6fbfa] py-12 md:py-10">
+    <section className="border-y border-teal-100/60 bg-[#f6fbfa] py-12 md:py-16">
       <Container>
-        <div className="relative overflow-hidden rounded-[22px] border border-[#eaf2f2] bg-[#f5fbfb] shadow-[0_8px_30px_rgba(31,93,94,0.04)]">
-          <div className="flex flex-col lg:min-h-[310px] lg:flex-row">
+        <div className="relative overflow-hidden rounded-3xl border border-[#dfeeee] bg-gradient-to-br from-[#f2faf9] to-white shadow-[0_10px_35px_rgba(20,44,61,0.04)]">
+          <div className="flex flex-col lg:flex-row">
             <VisualPanel
               brand={brand}
               imageSrc={imageSrc}
@@ -144,14 +109,19 @@ export const WhyChooseUs = ({
               onWatchVideo={onWatchVideo}
             />
 
-            <div className="flex flex-1 flex-col justify-center px-5 py-8 sm:px-8 sm:py-9 lg:px-8 lg:py-9 xl:px-10">
-              <h2 className="mb-7 text-center text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#163a48] sm:text-[24px] lg:text-left lg:text-[23px] xl:text-[25px]">
-                Why Choose The {brand}?
-              </h2>
+            <div className="flex flex-1 flex-col justify-center px-5 py-8 sm:px-8 sm:py-10 lg:px-10">
+              <div className="mb-6 text-center lg:text-left">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#398f8b]">
+                  Why Trust Us
+                </span>
+                <h2 className="mt-1 text-[22px] font-bold leading-[1.2] tracking-[-0.02em] text-[#142c3d] sm:text-[26px]">
+                  Why Choose The {brand}?
+                </h2>
+              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-start gap-y-6 sm:gap-y-8">
-                {features.map((feature, index) => (
-                  <FeatureCard key={feature.title} {...feature} isFirst={index === 0} />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                {features.map((feature) => (
+                  <FeatureCard key={feature.title} {...feature} />
                 ))}
               </div>
             </div>

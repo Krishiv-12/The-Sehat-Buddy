@@ -1,68 +1,46 @@
-import {
-  ShieldCheck,
-  Stethoscope,
-  Clock,
-} from 'lucide-react';
+import { ShieldCheck, Stethoscope, Clock } from 'lucide-react';
 
 export const HeroStats = () => {
   const stats = [
     {
       icon: ShieldCheck,
-      topText: 'Trusted by',
-      bottomText: '10M+ Users',
+      value: '10M+',
+      label: 'Trusted Users',
     },
     {
       icon: Stethoscope,
-      topText: '25,000+',
-      bottomText: 'Expert Doctors',
+      value: '25,000+',
+      label: 'Expert Doctors',
     },
-    { 
+    {
       icon: Clock,
-      topText: 'Quick',
-      bottomText: 'Appointments',
+      value: '24/7',
+      label: 'Quick Bookings',
     },
   ];
 
   return (
-    <div
-      className="
-        mt-[38px]
-        flex
-        flex-wrap
-        items-center
-        gap-x-[30px]
-        gap-y-5
-        sm:mt-[40px]
-        sm:gap-x-[35px]
-      "
-    >
-      {stats.map((stat) => {
+    <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4 rounded-2xl border border-teal-100/80 bg-white/80 p-3 sm:p-4 shadow-sm backdrop-blur-sm max-w-xl mx-auto lg:mx-0">
+      {stats.map((stat, idx) => {
         const Icon = stat.icon;
 
         return (
           <div
-            key={stat.bottomText}
-            className="flex items-center gap-[10px]"
+            key={stat.label}
+            className={`flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-1.5 sm:gap-2.5 text-center sm:text-left ${
+              idx !== 0 ? 'border-l border-teal-100 pl-2 sm:pl-4' : ''
+            }`}
           >
-            <Icon
-              className="
-                h-[29px]
-                w-[29px]
-                shrink-0
-                text-[#398f8b]
-                sm:h-[30px]
-                sm:w-[30px]
-              "
-              strokeWidth={1.6}
-            />
+            <div className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf6f5] text-[#398f8b]">
+              <Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2} />
+            </div>
 
-            <div className="flex flex-col">
-              <span className="text-[11px] leading-[1.4] text-[#68747c] sm:text-[12px]">
-                {stat.topText}
+            <div className="flex flex-col min-w-0">
+              <span className="text-[13px] sm:text-[15px] font-bold leading-tight text-[#142c3d]">
+                {stat.value}
               </span>
-
-              <span className="text-[12px] font-medium leading-[1.4] text-[#40505b] sm:text-[13px]">
-                {stat.bottomText}
+              <span className="text-[10.5px] sm:text-[12px] font-medium leading-tight text-slate-500 truncate">
+                {stat.label}
               </span>
             </div>
           </div>

@@ -1,97 +1,99 @@
-import { ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ShieldCheck, ArrowRight, Building2 } from 'lucide-react';
 import { HeroStats } from './HeroStats';
 import { AppointmentCard } from './AppointmentCard';
 import heroFamily from '../../../assets/images/hero-family.webp';
 
 export const Hero = () => {
   return (
-    <section className="relative w-full overflow-hidden bg-white pt-8 pb-12 md:pt-12 md:pb-16 lg:pt-16 lg:pb-20">
-      {/* Soft radial wash behind everything */}
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-teal-50/60 via-white to-white" />
+    <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#f2faf9] via-[#f8fcfc] to-white pt-8 pb-14 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-24">
+      {/* Decorative soft radial glows */}
+      <div className="pointer-events-none absolute -right-[10%] -top-[10%] h-[420px] w-[420px] rounded-full bg-[#cceee9]/50 blur-3xl" />
+      <div className="pointer-events-none absolute -left-[8%] top-[20%] h-[300px] w-[300px] rounded-full bg-teal-100/40 blur-3xl" />
 
-      {/* Decorative blob — desktop only, sits behind the image column */}
-      <div className="pointer-events-none absolute -right-[8%] -top-[8%] -z-10 hidden h-[60%] w-[55%] rounded-bl-full rounded-tr-full bg-gradient-to-br from-[#eef9f8] to-[#dcf2ef] opacity-70 blur-3xl lg:block" />
-
-      <div className="mx-auto w-full max-w-[1300px] px-6 sm:px-8 lg:px-10">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+      <div className="mx-auto w-full max-w-[1300px] px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           {/* ================= LEFT CONTENT ================= */}
-          <div className="relative z-10 flex w-full flex-col lg:w-[50%] xl:w-[48%]">
-            {/* Badge */}
-            <div className="mb-5 inline-flex w-fit items-center rounded-full bg-teal-50 px-4 py-1.5 sm:mb-6">
-              <span className="text-[12px] font-semibold text-[#2f7a77] sm:text-[13px]">
+          <div className="relative z-10 flex w-full flex-col items-center text-center lg:w-[52%] lg:items-start lg:text-left">
+            {/* Pill Badge */}
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-200/80 bg-white/90 px-3.5 py-1.5 shadow-sm sm:mb-5">
+              <span className="h-2 w-2 rounded-full bg-[#398f8b] animate-pulse" />
+              <span className="text-[11.5px] font-semibold tracking-wide text-[#246c68] sm:text-[12.5px]">
                 Your Health Partner, Every Step of the Way
               </span>
             </div>
 
             {/* Heading */}
-            <h1 className="text-[32px] font-bold leading-[1.18] tracking-tight text-[#142c3d] sm:text-[42px] lg:text-[46px] xl:text-[54px]">
-              Find Doctors, Book Appointments &amp; Take Care of{' '}
-              <span className="text-[#398b88]">
+            <h1 className="max-w-2xl text-[28px] font-extrabold leading-[1.18] tracking-tight text-[#142c3d] sm:text-[38px] md:text-[44px] lg:text-[46px] xl:text-[52px]">
+              Find Doctors, Book Appointments &amp; Care for{' '}
+              <span className="bg-gradient-to-r from-[#398f8b] to-[#236966] bg-clip-text text-transparent">
                 Your Health
               </span>
             </h1>
 
             {/* Description */}
-            <p className="mt-4 max-w-lg text-[15px] leading-[1.7] text-slate-500 sm:text-[17px]">
-              The Sehat Buddy is your one-stop platform to consult doctors,
-              book tests, surgeries and explore trusted healthcare services –
-              anytime, anywhere.
+            <p className="mt-4 max-w-xl text-[14.5px] leading-[1.7] text-slate-600 sm:text-[16px]">
+              The Sehat Buddy is your one-stop platform to consult verified doctors,
+              book lab tests, explore hospitals, and schedule trusted healthcare services — anytime, anywhere.
             </p>
 
-            {/* Stats */}
-            <div>
-              <HeroStats />
+            {/* Primary Action CTAs */}
+            <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+              <Link
+                to="/doctors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#398f8b] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-teal-900/10 transition-all hover:-translate-y-0.5 hover:bg-[#2d7673]"
+              >
+                Find a Doctor
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/hospitals"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-teal-200 bg-white px-6 py-3 text-sm font-semibold text-[#163a48] shadow-sm transition-all hover:border-[#398f8b]/40 hover:bg-[#f4fbfa]"
+              >
+                <Building2 className="h-4 w-4 text-[#398f8b]" />
+                Explore Hospitals
+              </Link>
             </div>
 
-            {/* Search bar goes here — handled in the next pass */}
+            {/* Stats */}
+            <div className="w-full">
+              <HeroStats />
+            </div>
           </div>
 
-          {/* ================= RIGHT IMAGE & CARD (desktop only) ================= */}
-          {/* Hidden below lg: the photo + floating card don't have room to breathe on
-              phones/tablets, so the left column just takes the full width instead. */}
-          <div className="relative z-10 hidden w-full lg:flex lg:w-[50%] lg:justify-end xl:w-[52%]">
-            <div className="relative w-full max-w-[560px]">
+          {/* ================= RIGHT IMAGE & FLOATING CARD ================= */}
+          <div className="relative z-10 w-full max-w-[520px] lg:w-[46%] lg:max-w-[560px]">
+            <div className="relative">
               {/* Soft frame behind the photo */}
-              <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-teal-50 to-white" />
+              <div className="pointer-events-none absolute -inset-3 sm:-inset-5 -z-10 rounded-[2rem] bg-gradient-to-br from-teal-100/60 to-white" />
 
-              {/* Dot-grid texture, peeking out past the top-left corner of the photo */}
+              {/* Dot-grid texture (desktop) */}
               <div
-                className="pointer-events-none absolute -left-8 -top-10 -z-10 h-28 w-28"
+                className="pointer-events-none absolute -left-6 -top-8 -z-10 hidden h-24 w-24 lg:block"
                 style={{
                   backgroundImage:
-                    'radial-gradient(circle, #a7d9d5 1.5px, transparent 1.5px)',
+                    'radial-gradient(circle, #8ecdc8 1.5px, transparent 1.5px)',
                   backgroundSize: '14px 14px',
                 }}
               />
 
-              {/* Dot-grid texture, peeking out past the bottom-right corner */}
-              <div
-                className="pointer-events-none absolute -bottom-10 -right-10 -z-10 h-32 w-32"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(circle, #a7d9d5 1.5px, transparent 1.5px)',
-                  backgroundSize: '14px 14px',
-                }}
-              />
-
-              {/* Large faint watermark icon for extra depth */}
               <ShieldCheck
-                className="pointer-events-none absolute -right-10 top-1/2 -z-10 h-64 w-64 -translate-y-1/2 text-teal-500/[0.07]"
+                className="pointer-events-none absolute -right-8 top-1/2 -z-10 hidden h-56 w-56 -translate-y-1/2 text-teal-500/[0.06] lg:block"
                 strokeWidth={1}
               />
 
-              <div className="group relative aspect-[4/3.3] w-full overflow-hidden rounded-[2rem] shadow-2xl shadow-teal-900/10">
+              <div className="group relative aspect-[16/11] sm:aspect-[4/3.2] w-full overflow-hidden rounded-3xl shadow-xl shadow-teal-900/10 border border-white">
                 <img
                   src={heroFamily}
-                  alt="Happy family"
+                  alt="Happy family with healthcare support"
                   fetchPriority="high"
                   className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-
+                <div className="absolute inset-0 bg-gradient-to-t from-[#142c3d]/15 via-transparent to-transparent" />
               </div>
 
-              {/* Appointment card overlaps the right edge of the photo, lower third */}
-              <div className="absolute right-[-40px] top-[80%] -translate-y-1/2">
+              {/* Floating Appointment Card — neatly inside bounds on desktop */}
+              <div className="hidden lg:block absolute right-4 bottom-4 z-20">
                 <AppointmentCard />
               </div>
             </div>
